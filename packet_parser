@@ -1,9 +1,8 @@
 #!/bin/python
 
 import re
-from filter_packets import filter
 
-#splits the file
+# Splits the file
 def split_packets(text):
     packets = re.split(r"(?=^\s*No\.\s+Time)", text, flags=re.MULTILINE)
 
@@ -22,21 +21,19 @@ def parse(filename):
     text = file.read()
     file.close()
 
-    #split packets and filter
+    #split packets
     packets = split_packets(text)
-    filtered_packets = filter(packets)
-
+    
     parsed_packets = []
 
     #go through packets
-    for packet in filtered_packets:
-
+    for packet in packets:
         lines = packet.splitlines()
 
         if len(lines) == 0:
             continue
+        
         #first line contains the packet summary
-
         packet_line = None
 
         for line in lines:
@@ -117,14 +114,15 @@ def parse(filename):
 
 
 def main():
+    pass
+    
+    #testing the file
+    #packets = parse("Node1_filtered.txt")
 
-    #parse the file
-    packets = parse("Node1_filtered.txt")
+    #print("Parsed", len(packets), "packets")
 
-    print("Parsed", len(packets), "packets")
-
-    if len(packets) > 0:
-        print(packets[0])
+    #if len(packets) > 0:
+        #print(packets[0])
 
 
 if __name__ == "__main__":
