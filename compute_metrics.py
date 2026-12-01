@@ -51,35 +51,48 @@ def compute(data):
 #   9. Average Ping Round Trip Time
     numbers = []
 
-    for request in requests_sent:
-        for reply in replies_recieved:
-            if(request["seq"] == reply["seq"]):
-                numbers.append(reply["time"] - request["time"])
-    
-    ping_RTTs = 0
-    for number in numbers:
-        ping_RTTs += number
+for request in requests_sent:
+    for reply in replies_recieved:
+        if (request["seq"] == reply["seq"]
+            and request["dst"] == reply["src"]
+            and request["id"] == reply["id"]):
+
+            numbers.append(reply["time"] - request["time"])
+            break
+
+ping_RTTs = sum(numbers)
+
+if len(numbers) > 0:
     average = ping_RTTs / len(numbers)
-    final[8] = round((average * 1000), 2)
+    final[8] = round(average * 1000, 2)
 #   10. Echo Request Throughput
+   if ping_RTTs > 0:
     ERT = final[4] / ping_RTTs
-    final[9] = round((ERT / 1000), 1)
+    final[9] = round(ERT / 1000, 1)
 #   11. Echo Request Goodput
+    if ping_RTTs > 0:
     ERG = final[6] / ping_RTTs
-    final[10] = round((ERG / 1000), 1)
+    final[10] = round(ERG / 1000, 1)
 #   12. Average Reply Delay
     numbers = []
 
-    for request in requests_recieved:
-        for reply in replies_sent:
-            if(request["seq"] == reply["seq"]):
-                numbers.append(reply["time"] - request["time"])
+for request in requests_recieved:
+    for reply in replies_sent:
+        if (request["seq"] == reply["seq"]
+            and request["src"] == reply["dst"]
+            and request["id"] == reply["id"]):
 
-    ping_RD = 0
-    for number in numbers:
-        ping_RD += number
+            delay = reply["time"] - request["time"]
+
+            if delay >= 0:
+                numbers.append(delay)
+
+            break
+
+if len(numbers) > 0:
+    ping_RD = sum(numbers)
     average = ping_RD / len(numbers)
-    final[11] = round((average * 1000000), 2)
+    final[11] = round(average * 1000000, 2)
 #   13. Average number of hops per Echo Request
     numbers = []
 
@@ -106,6 +119,8 @@ def compute(data):
 
     if len(numbers) > 0:
         final[12] = round(sum(numbers) / len(numbers), 2)
+
+return final
 
 
 #Test
