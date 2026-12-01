@@ -82,18 +82,31 @@ def compute(data):
     final[11] = round((average * 1000000), 2)
 #   13. Average number of hops per Echo Request
     numbers = []
-    for packet in data:
-        if(packet["type"] == "request" and packet["ttl"] < 128):
-            numbers.append(3)
-        elif(packet["type"] == "request" and packet["ttl"] == 128):
-            numbers.append(1)
-    HpER = 0
-    for number in numbers:
-        HpER += number
-    average = HpER / len(numbers)
-    final[12] = average
 
-    return final
+    for request in requests_sent:
+        for reply in replies_recieved:
+            if (request["seq"] == reply["seq"]
+                and request["dst"] == reply["src"]
+                and request["id"] == reply["id"]):
+
+                ttl = reply["ttl"]
+
+                if ttl is not None:
+                    if ttl > 128:
+                        initial_ttl = 255
+                    elif ttl > 64:
+                        initial_ttl = 128
+                    else:
+                        initial_ttl = 64
+
+                    hops = initial_ttl - ttl + 1
+                    numbers.append(hops)
+
+                break
+
+    if len(numbers) > 0:
+        final[12] = round(sum(numbers) / len(numbers), 2)
+
 
 #Test
 packets = parse("Node1_filtered.txt")
