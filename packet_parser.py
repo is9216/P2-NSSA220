@@ -84,6 +84,12 @@ def parse(filename):
             sequence = int(seq_search.group(1))
         else:
             sequence = None
+        id_search = re.search(r"id=0x([0-9a-fA-F]+)", info)
+
+        if id_search:
+            identifier = int(id_search.group(1), 16)
+        else:
+            identifier = None
         #search for ttl
         ttl_search = re.search(r"ttl=(\d+)", info)
 
@@ -104,6 +110,7 @@ def parse(filename):
             "payload_bytes": payload_size,
             "type": packet_type,
             "seq": sequence,
+            "id": identifier,
             "ttl": ttl,
             "info": info
         }
