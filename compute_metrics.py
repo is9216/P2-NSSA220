@@ -48,7 +48,50 @@ def compute(data):
     for packet in requests_recieved:
         count += packet["payload_bytes"]
     final[7] = count
-#   9.
+#   9. Average Ping Round Trip Time
+    numbers = []
+
+    for request in requests_sent:
+        for reply in replies_recieved:
+            if(request["seq"] == reply["seq"]):
+                numbers.append(reply["time"] - request["time"])
+    
+    ping_RTTs = 0
+    for number in numbers:
+        ping_RTTs += number
+    average = ping_RTTs / len(numbers)
+    final[8] = round((average * 1000), 2)
+#   10. Echo Request Throughput
+    ERT = final[4] / ping_RTTs
+    final[9] = round((ERT / 1000), 1)
+#   11. Echo Request Goodput
+    ERG = final[6] / ping_RTTs
+    final[10] = round((ERG / 1000), 1)
+#   12. Average Reply Delay
+    numbers = []
+
+    for request in requests_recieved:
+        for reply in replies_sent:
+            if(request["seq"] == reply["seq"]):
+                numbers.append(reply["time"] - request["time"])
+
+    ping_RD = 0
+    for number in numbers:
+        ping_RD += number
+    average = ping_RD / len(numbers)
+    final[11] = round((average * 1000000), 2)
+#   13. Average number of hops per Echo Request
+    numbers = []
+    for packet in data:
+        if(packet["type"] == "request" and packet["ttl"] < 128):
+            numbers.append(3)
+        elif(packet["type"] == "request" and packet["ttl"] == 128):
+            numbers.append(1)
+    HpER = 0
+    for number in numbers:
+        HpER += number
+    average = HpER / len(numbers)
+    final[12] = average
 
     return final
 
