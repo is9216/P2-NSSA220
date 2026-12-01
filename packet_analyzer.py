@@ -6,8 +6,26 @@ from packet_parser import parse
 from compute_metrics import compute
 import re
 
+metrics = [
+    "Requests Sent",
+    "Requests Received",
+    "Replies Sent",
+    "Replies Received",
+    "Request Bytes Sent",
+    "Request Bytes Received",
+    "Request Data Sent",
+    "Request Data Received",
+    "Average RTT (ms)",
+    "Request Throughput (kB/sec)",
+    "Request Goodput (kB/sec)",
+    "Average Reply Delay (us)",
+    "Average Request Hop Count"
+]
+
 
 def main():
+
+    # Phase 1: Filter packets
 
     for node in range(1, 5):
 
@@ -17,7 +35,7 @@ def main():
 
         with open(filename, "r") as file:
             content = file.read()
-            
+
         packets = re.split(
             r"(?=^\s*No\.\s+Time)",
             content,
@@ -26,12 +44,10 @@ def main():
 
         packets = [packet for packet in packets if packet.strip()]
 
-        # Phase 1: Filter packets
         data_filtered = filter(packets)
 
         output_filename = f"Node{node}_filtered.txt"
 
-        # Save filtered packets
         with open(output_filename, "w") as file:
             file.write("\n".join(data_filtered))
 
@@ -40,6 +56,7 @@ def main():
         print(f"Saved to {output_filename}")
 
     # Phase 2: Parse all filtered files
+
     parsed_data = {}
 
     for node in range(1, 5):
@@ -53,12 +70,34 @@ def main():
             f"{len(parsed_data[node])} packets"
         )
 
-    # Phase 3: Compute metrics for all nodes
-    for node in range(1, 5):
+    # Phase 3: Compute metrics and save results
 
-        print(f"\nComputing metrics for Node {node}")
+    with open("project_2_results.csv", "w") as file:
 
-        compute(parsed_data[node])
+        file.write("Node,Category,Metric,Value\n")
+
+        for node in range(1, 5):
+
+            print(f"\nComputing metrics for Node {node}")
+
+            results = compute(parsed_data[node])
+
+            for i in range(len(results)):
+
+                if i < 8:
+                    category = "Size"
+                elif i < 12:
+                    category = "Time"
+                else:
+                    category = "Distance"
+
+                file.write(
+                    f"{node},{category},{metrics[i]},{results[i]}\n"
+                )
+
+            print(f"Node {node} Results: {results}")
+
+    print("\nResults saved to project_2_results.csv")
 
 
 if __name__ == "__main__":
