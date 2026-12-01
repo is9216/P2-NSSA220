@@ -1,0 +1,53 @@
+Node,Category,Metric,Value
+1,Size,Requests Sent,128
+1,Size,Requests Received,49
+1,Size,Replies Sent,49
+1,Size,Replies Received,128
+1,Size,Request Bytes Sent,89452
+1,Size,Request Bytes Received,51904
+1,Size,Request Data Sent,84076
+1,Size,Request Data Received,49846
+1,Time,Average RTT (ms),2.56
+1,Time,Request Throughput (kB/sec),272.5
+1,Time,Request Goodput (kB/sec),256.1
+1,Time,Average Reply Delay (us),55.51
+1,Distance,Average Request Hop Count,1.91
+2,Size,Requests Sent,70
+2,Size,Requests Received,28
+2,Size,Replies Sent,28
+2,Size,Replies Received,70
+2,Size,Request Bytes Sent,58672
+2,Size,Request Bytes Received,30008
+2,Size,Request Data Sent,55732
+2,Size,Request Data Received,28832
+2,Time,Average RTT (ms),0.05
+2,Time,Request Throughput (kB/sec),15896.0
+2,Time,Request Goodput (kB/sec),15099.4
+2,Time,Average Reply Delay (us),2253.29
+2,Distance,Average Request Hop Count,1.0
+3,Size,Requests Sent,18
+3,Size,Requests Received,17
+3,Size,Replies Sent,17
+3,Size,Replies Received,18
+3,Size,Request Bytes Sent,17788
+3,Size,Request Bytes Received,19896
+3,Size,Request Data Sent,17032
+3,Size,Request Data Received,19182
+3,Time,Average RTT (ms),0.06
+3,Time,Request Throughput (kB/sec),17169.9
+3,Time,Request Goodput (kB/sec),16440.2
+3,Time,Average Reply Delay (us),4424.94
+3,Distance,Average Request Hop Count,1.0
+4,Size,Requests Sent,40
+4,Size,Requests Received,4
+4,Size,Replies Sent,4
+4,Size,Replies Received,40
+4,Size,Request Bytes Sent,12992
+4,Size,Request Bytes Received,2000
+4,Size,Request Data Sent,11312
+4,Size,Request Data Received,1832
+4,Time,Average RTT (ms),0.05
+4,Time,Request Throughput (kB/sec),6470.1
+4,Time,Request Goodput (kB/sec),5633.5
+4,Time,Average Reply Delay (us),3237.25
+4,Distance,Average Request Hop Count,1.0
